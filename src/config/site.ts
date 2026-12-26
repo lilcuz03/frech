@@ -5,8 +5,7 @@ export const siteConfig = {
   domain: "ttfrech.co.za",
   url: "https://www.ttfrech.co.za",
   email: "contact@ttfrech.co.za",
-  phone: { display: "073 610 1014", href: "tel:+270736101014" },
-  accreditation: "CIDB Registered Contractor",
+  phone: { display: "073 610 1014", href: "tel:+27736101014" },
   location: "Durban, KwaZulu-Natal",
 } as const;
 

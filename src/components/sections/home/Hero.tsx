@@ -1,174 +1,141 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Fragment, type CSSProperties } from "react";
-import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import {
+  BrickWall,
+  Building2,
+  Construction,
+  Droplets,
+  Grid2x2,
+  Hammer,
+  House,
+  Layers,
+  PaintRoller,
+  Ruler,
+  Trees,
+  Wrench,
+  Zap,
+} from "lucide-react";
 
-import HeroMedia from "@/components/sections/home/HeroMedia";
+import { siteConfig } from "@/config/site";
 import "@/styles/hero.css";
 
-/* ==========================================================================
-   HERO DATA
-   ========================================================================== */
+/* Hero photo, served from public/images/hero/hero.jpg */
+const HERO_IMAGE: string | null = "/images/hero/hero.jpg";
 
-// Put a real photo of your own work here: public/images/hero.jpg
-// (landscape, at least 2400px wide, subject on the RIGHT so the text stays
-// readable on the left). Until it exists the hero shows the navy gradient.
-const HERO_IMAGE = "/images/hero.jpg";
-
-const PHONE_DISPLAY = "073 610 1014";
-const PHONE_E164 = "+27736101014";
-const WHATSAPP_URL = `https://wa.me/${PHONE_E164.replace("+", "")}?text=${encodeURIComponent(
+const WHATSAPP_URL = `https://wa.me/27736101014?text=${encodeURIComponent(
   "Hi TtFRECH, I'd like a quote please.",
 )}`;
 
-const HEADLINE = "Construction, roofing and landscaping in Durban.";
-
-// The slug is passed to /contact?service=... so the form can preselect it later
-const needs = [
-  { label: "New build", slug: "new-build" },
-  { label: "Renovation", slug: "renovation" },
-  { label: "Roofing & waterproofing", slug: "roofing-waterproofing" },
-  { label: "Landscaping", slug: "landscaping" },
-  { label: "Commercial project", slug: "commercial" },
-  { label: "Not sure yet", slug: "other" },
+const services = [
+  { label: "New builds", slug: "new-build", Icon: House },
+  { label: "Renovations", slug: "renovation", Icon: Hammer },
+  { label: "Roofing", slug: "roofing", Icon: Construction },
+  { label: "Waterproofing", slug: "waterproofing", Icon: Droplets },
+  { label: "Plumbing", slug: "plumbing", Icon: Wrench },
+  { label: "Electrical wiring", slug: "electrical", Icon: Zap },
+  { label: "Painting", slug: "painting", Icon: PaintRoller },
+  { label: "Tiling", slug: "tiling", Icon: Grid2x2 },
+  { label: "Paving", slug: "paving", Icon: BrickWall },
+  { label: "Ceilings & partitions", slug: "ceilings", Icon: Layers },
+  { label: "Carpentry", slug: "carpentry", Icon: Ruler },
+  { label: "Landscaping", slug: "landscaping", Icon: Trees },
+  { label: "Commercial projects", slug: "commercial", Icon: Building2 },
 ];
 
-const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
-
 export default function Hero() {
-  const words = HEADLINE.split(" ");
-
   return (
     <section
-      className="hero grain"
+      className="hero"
       aria-labelledby="hero-title"
     >
-      <HeroMedia src={HERO_IMAGE} />
-      <div
-        className="hero-overlay"
-        aria-hidden
-      />
+      {HERO_IMAGE && (
+        <>
+          <Image
+            src={HERO_IMAGE}
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="hero-image"
+          />
+          <div
+            className="hero-overlay"
+            aria-hidden
+          />
+        </>
+      )}
 
-      <div className="header-shell hero-inner">
-        <div className="hero-grid">
-          {/* Copy */}
-          <div>
-            <h1
-              id="hero-title"
-              className="hero-title"
-            >
-              {words.map((word, i) => (
-                <Fragment key={`${word}-${i}`}>
-                  {i > 0 && " "}
-                  <span className="hero-word-mask">
-                    <span
-                      className="hero-word"
-                      style={{ "--i": i } as CSSProperties}
-                    >
-                      {word}
-                    </span>
-                  </span>
-                </Fragment>
-              ))}
-            </h1>
+      <div className="header-shell hero-content">
+        <h1
+          id="hero-title"
+          className="hero-title"
+        >
+          <span className="hero-line">
+            <span>Built properly,</span>
+          </span>{" "}
+          <span className="hero-line">
+            <span>from foundation to roof.</span>
+          </span>
+        </h1>
 
-            <p
-              className="hero-lead hero-fade"
-              style={delay(0.85)}
-            >
-              TtFRECH builds, renovates and finishes homes and commercial
-              properties across KwaZulu-Natal. Tell us what you need and
-              we&rsquo;ll quote it for free.
-            </p>
+        <p className="hero-lead">
+          Construction, renovations, roofing and landscaping for homes and
+          businesses in Durban and across KwaZulu-Natal.
+        </p>
 
-            <div
-              className="hero-actions hero-fade"
-              style={delay(1)}
-            >
-              <Link
-                href="/contact"
-                className="btn-primary header-cta-mobile hero-cta"
-              >
-                Get a free quote
-                <ArrowUpRight
-                  size={18}
-                  aria-hidden
-                />
-              </Link>
-              <a
-                href={`tel:${PHONE_E164}`}
-                className="btn-outline hero-cta hero-call"
-              >
-                <Phone
-                  size={18}
-                  aria-hidden
-                />
-                Call {PHONE_DISPLAY}
-              </a>
-            </div>
-          </div>
-
-          {/* Quick start card */}
-          <aside
-            className="hero-card hero-fade"
-            style={delay(1.2)}
-            aria-labelledby="hero-card-title"
+        <div className="hero-actions">
+          <Link
+            href="/contact"
+            className="hero-button hero-button-solid"
           >
-            <h2
-              id="hero-card-title"
-              className="hero-card-title"
-            >
-              What do you need done?
-            </h2>
+            Get a free quote
+          </Link>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-button hero-button-line"
+          >
+            WhatsApp us
+          </a>
+        </div>
 
-            <ul className="hero-chips">
-              {needs.map((need) => (
-                <li key={need.slug}>
+        <p className="hero-phone">
+          Or call <a href={siteConfig.phone.href}>{siteConfig.phone.display}</a>
+        </p>
+      </div>
+
+      <nav
+        className="hero-marquee"
+        aria-label="What we do"
+      >
+        <div className="hero-track">
+          {/* The list is rendered twice so the loop has no gap */}
+          {[false, true].map((copy) => (
+            <ul
+              key={String(copy)}
+              className="hero-group"
+              aria-hidden={copy}
+            >
+              {services.map(({ label, slug, Icon }) => (
+                <li key={slug}>
                   <Link
-                    href={`/contact?service=${need.slug}`}
-                    className="hero-chip"
+                    href={`/contact?service=${slug}`}
+                    tabIndex={copy ? -1 : undefined}
                   >
-                    {need.label}
+                    <Icon
+                      size={20}
+                      strokeWidth={1.6}
+                      aria-hidden
+                    />
+                    {label}
                   </Link>
                 </li>
               ))}
             </ul>
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-whatsapp"
-              aria-label="Message TtFRECH on WhatsApp (opens in a new tab)"
-            >
-              <MessageCircle
-                size={18}
-                aria-hidden
-              />
-              Message us on WhatsApp
-              <ArrowUpRight
-                size={16}
-                aria-hidden
-                className="hero-whatsapp-arrow"
-              />
-            </a>
-          </aside>
+          ))}
         </div>
-      </div>
-
-      {/* Bottom strip */}
-      <div className="header-shell hero-strip">
-        <p>
-          Serving Durban, Ballito, Umhlanga, Westbrook, Tongaat, Verulam, La
-          Lucia, Pinetown and KwaDukuza.
-        </p>
-        <span
-          className="hero-scroll"
-          aria-hidden
-        >
-          <span className="hero-scroll-line" />
-          Scroll
-        </span>
-      </div>
+      </nav>
     </section>
   );
 }

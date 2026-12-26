@@ -1,0 +1,93 @@
+/* QUOTE BANNER (src/styles/quote-banner.css, imported by QuoteBanner.tsx) */
+
+@keyframes quote-glow {
+  from { transform: translate(-18%, -8%); }
+  to { transform: translate(18%, 10%); }
+}
+
+@layer components {
+  .quote {
+    background: #fff;
+    padding-bottom: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .quote-panel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(160deg, #021534 35%, #064b75);
+    padding: clamp(4rem, 9vw, 7.5rem) 1.5rem;
+    color: #fff;
+    text-align: center;
+  }
+  /* A soft light that slowly moves across the panel */
+  .quote-panel::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: -1;
+    background: radial-gradient(40% 45% at 50% 50%, rgb(20 130 190 / 0.45), transparent 70%);
+    animation: quote-glow 10s ease-in-out infinite alternate;
+  }
+
+  .quote-roof {
+    width: clamp(9rem, 20vw, 15rem);
+    margin-bottom: 2rem;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: square;
+  }
+
+  .quote-title {
+    max-width: 16ch;
+    color: #fff;
+    font-size: clamp(2.25rem, 4vw + 1rem, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+  }
+  .quote-text {
+    margin-top: 1.25rem;
+    color: rgb(255 255 255 / 0.78);
+    font-size: 1.125rem;
+  }
+  .quote-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .quote-button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding-inline: 1.75rem;
+    font-weight: 600;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .quote-solid { background: #fff; color: #021534; }
+  .quote-solid:hover { background: #064b75; color: #fff; }
+  .quote-line { border-color: rgb(255 255 255 / 0.45); }
+  .quote-line:hover { border-color: #fff; }
+
+  .quote-phone {
+    margin-top: 1.25rem;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .quote-phone a { text-decoration: underline; text-underline-offset: 4px; }
+  .quote a:focus-visible { outline-color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quote-panel::before { animation: none; }
+  }
+}
