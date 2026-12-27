@@ -198,3 +198,6 @@
     .hero-group[aria-hidden="true"] { display: none; }
   }
 }
+
+/* Second headline line stands out */
+.hero-line ~ .hero-line { color: #6cc4f5; }
