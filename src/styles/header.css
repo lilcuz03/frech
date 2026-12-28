@@ -1,4 +1,5 @@
-/* HEADER (src/styles/header.css, imported in app/layout.tsx) */
+/* HEADER (src/styles/header.css, imported in app/layout.tsx)
+   Colours come from the tokens in globals.css. */
 
 :root {
   --header-height: 5.5rem;
@@ -30,8 +31,9 @@ html.menu-open { overflow: hidden; }
   }
   .header[data-solid="true"] .header-bar {
     background: rgb(255 255 255 / 0.94);
-    box-shadow: 0 10px 34px rgb(2 21 52 / 0.12);
-    color: #021534;
+    box-shadow: 0 10px 34px color-mix(in srgb, var(--color-navy-900) 12%, transparent);
+    color: var(--color-navy-900);
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
 
@@ -40,9 +42,11 @@ html.menu-open { overflow: hidden; }
     width: 2.5rem;
     height: 1.5rem;
     fill: none;
-    stroke: currentColor;
+    stroke: var(--color-gold-400);
     stroke-width: 2.5;
+    transition: stroke 0.35s;
   }
+  .header[data-solid="true"] .brand-roof { stroke: var(--color-gold-500); }
   .brand-name {
     font-family: var(--font-heading);
     font-size: 1.25rem;
@@ -72,22 +76,46 @@ html.menu-open { overflow: hidden; }
     background: color-mix(in srgb, currentColor 10%, transparent);
   }
 
+  /* Gold bar under the page you are on */
+  .nav-link[aria-current="page"] > span:last-child::after {
+    content: "";
+    position: absolute;
+    bottom: -0.35rem;
+    left: 50%;
+    width: 1.25rem;
+    height: 2px;
+    margin-left: -0.625rem;
+    border-radius: 2px;
+    background: var(--color-gold-500);
+  }
+  .header[data-solid="false"] .nav-link[aria-current="page"] > span:last-child::after {
+    background: var(--color-gold-400);
+  }
+
   .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+  /* Main call to action: brand gold with navy text */
   .header-cta {
     display: none;
     min-height: 3rem;
     align-items: center;
     gap: 0.5rem;
     border-radius: 999px;
-    background: #fff;
+    background: var(--color-gold-500);
     padding-inline: 1.5rem;
-    color: #021534;
+    color: var(--color-navy-950);
     font-size: 0.9375rem;
     font-weight: 600;
-    transition: background-color 0.25s, color 0.25s;
+    transition:
+      background-color 0.25s,
+      box-shadow 0.4s var(--ease-out-expo),
+      transform 0.4s var(--ease-out-expo);
   }
-  .header[data-solid="true"] .header-cta { background: #021534; color: #fff; }
-  .header .header-cta:hover { background: #064b75; color: #fff; }
+  .header .header-cta:hover {
+    background: var(--color-gold-400);
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-1px);
+  }
 
   .burger {
     display: grid;
@@ -116,7 +144,7 @@ html.menu-open { overflow: hidden; }
     justify-content: space-between;
     gap: 2rem;
     overflow-y: auto;
-    background: #021534;
+    background: var(--gradient-premium-dark);
     padding: 6.5rem var(--page-gutter) 2rem;
     color: #fff;
   }
@@ -130,20 +158,27 @@ html.menu-open { overflow: hidden; }
     font-size: 1.75rem;
     font-weight: 600;
   }
+  .mobile-link svg { color: var(--color-gold-400); }
+  .mobile-link:hover,
+  .mobile-link[aria-current="page"] { color: var(--color-gold-400); }
+
   .mobile-actions { display: grid; justify-items: center; gap: 0.9rem; }
+  .mobile-actions a:not(.mobile-cta):hover { color: var(--color-gold-300); }
   .mobile-cta {
     display: grid;
     width: 100%;
     min-height: 3.25rem;
     place-items: center;
     border-radius: 999px;
-    background: #fff;
-    color: #021534;
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
     font-weight: 600;
   }
+  .mobile-cta:hover { background: var(--color-gold-400); }
 
+  /* On dark backgrounds the focus ring is light gold so it stays visible */
   .header[data-solid="false"] :focus-visible,
-  .mobile-menu :focus-visible { outline-color: #fff; }
+  .mobile-menu :focus-visible { outline-color: var(--color-gold-300); }
 
   @media (min-width: 1100px) {
     .nav-desktop { display: flex; gap: 0.25rem; }

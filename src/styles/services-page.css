@@ -1,65 +1,70 @@
-/* SERVICES PAGE (src/styles/services-page.css, imported by app/services/page.tsx) */
+/* SERVICES PAGE (src/styles/services-page.css, imported by app/services/page.tsx)
+   The hero at the top is the shared PageHero (page-hero.css); this file styles
+   the jump links inside it, the service rows and the single-trade cards.
+   Colours come from the tokens in globals.css. */
 
 @layer components {
-  .sp-hero {
-    background: linear-gradient(160deg, #021534 45%, #064b75);
-    color: #fff;
-    padding-block: calc(var(--header-height) + 4rem) 3.5rem;
-  }
-  .sp-title {
-    max-width: 16ch;
-    color: #fff;
-    font-size: clamp(2.5rem, 4.5vw + 0.75rem, 5rem);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-  }
+  /* Jump links inside the hero */
   .sp-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.5rem; }
   .sp-jump a {
     border: 1px solid rgb(255 255 255 / 0.3);
     border-radius: 999px;
     padding: 0.65rem 1.15rem;
     font-size: 0.9375rem;
-    transition: background-color 0.25s, color 0.25s;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
   }
-  .sp-jump a:hover { background: #fff; color: #021534; }
-  .sp-hero a:focus-visible { outline-color: #fff; }
+  .sp-jump a:hover {
+    border-color: var(--color-gold-500);
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
 
   .sp-list {
     display: grid;
     gap: clamp(4rem, 9vw, 8rem);
     background: #fff;
     padding-block: clamp(4rem, 9vw, 7rem);
-    color: #021534;
+    color: var(--color-navy-900);
   }
   .sp-row { display: grid; gap: 2rem; align-items: center; scroll-margin-top: 7rem; }
 
+  /* Until a photo is added, the tile shows the branded navy gradient */
   .sp-media {
     position: relative;
     overflow: hidden;
     aspect-ratio: 4 / 3;
     border-radius: 24px;
-    background: linear-gradient(135deg, #064b75, #021534 70%);
+    background: var(--gradient-premium-dark);
   }
   .sp-image { object-fit: cover; }
 
   .sp-copy h2 {
-    color: #021534;
+    color: var(--color-navy-900);
     font-size: clamp(1.75rem, 2vw + 1rem, 3rem);
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.12;
   }
+  /* Short gold rule under each service name */
+  .sp-copy h2::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin-top: 1rem;
+    border-radius: 2px;
+    background: var(--color-gold-500);
+  }
   .sp-copy > p {
     max-width: 30rem;
     margin-top: 1rem;
-    color: #5d6069;
+    color: var(--color-steel-600);
     font-size: 1.0625rem;
     line-height: 1.6;
   }
   .sp-copy ul { display: grid; gap: 0.7rem; margin-top: 1.75rem; }
   .sp-copy li { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
-  .sp-copy li svg { color: #064b75; }
+  .sp-copy li svg { color: var(--color-gold-600); }
 
   .sp-button {
     display: inline-flex;
@@ -68,18 +73,25 @@
     gap: 0.5rem;
     margin-top: 2rem;
     border-radius: 999px;
-    background: #021534;
+    background: var(--color-navy-900);
     padding-inline: 1.75rem;
     color: #fff;
     font-weight: 600;
-    transition: background-color 0.25s;
+    transition: background-color 0.25s, color 0.25s;
   }
-  .sp-button:hover { background: #064b75; }
+  .sp-button:hover {
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
 
-  .sp-trades { background: #f4f5f7; padding-block: clamp(4rem, 9vw, 7rem); }
+  /* Single-trade cards */
+  .sp-trades {
+    background: var(--gradient-premium-light);
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
   .sp-trades h2 {
     margin-bottom: 2.5rem;
-    color: #021534;
+    color: var(--color-navy-900);
     font-size: clamp(1.75rem, 2vw + 1rem, 3rem);
     font-weight: 600;
     letter-spacing: -0.03em;
@@ -92,9 +104,15 @@
     height: 100%;
     border-radius: 20px;
     background: #fff;
+    box-shadow: var(--shadow-card);
     padding: 1.75rem;
-    color: #021534;
-    transition: background-color 0.35s, color 0.35s, translate 0.35s;
+    color: var(--color-navy-900);
+    transition: background-color 0.35s, color 0.35s, translate 0.35s,
+      box-shadow 0.35s;
+  }
+  .sp-trade > svg:not(.sp-trade-arrow) {
+    color: var(--color-gold-600);
+    transition: color 0.35s;
   }
   .sp-trade h3 { margin-top: 2rem; color: inherit; font-size: 1.25rem; font-weight: 600; }
   .sp-trade p { margin-top: 0.4rem; opacity: 0.7; line-height: 1.5; }
@@ -102,10 +120,19 @@
     position: absolute;
     top: 1.75rem;
     right: 1.75rem;
-    transition: rotate 0.35s;
+    transition: rotate 0.35s, color 0.35s;
   }
   .sp-trade:hover,
-  .sp-trade:focus-visible { background: #021534; color: #fff; translate: 0 -6px; }
+  .sp-trade:focus-visible {
+    background: var(--color-navy-900);
+    box-shadow: var(--shadow-card-hover);
+    color: #fff;
+    translate: 0 -6px;
+  }
+  .sp-trade:hover > svg:not(.sp-trade-arrow),
+  .sp-trade:focus-visible > svg:not(.sp-trade-arrow),
+  .sp-trade:hover .sp-trade-arrow,
+  .sp-trade:focus-visible .sp-trade-arrow { color: var(--color-gold-400); }
   .sp-trade:hover .sp-trade-arrow { rotate: 45deg; }
 
   @media (min-width: 1024px) {

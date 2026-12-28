@@ -1,5 +1,6 @@
 /* HERO (src/styles/hero.css, imported by components/sections/home/Hero.tsx)
-   Colours come from the logo: navy #021534, roof blue #064b75. */
+   Every colour comes from the tokens in globals.css (navy, azure, gold, steel).
+   Translucent navy uses color-mix so it still follows the token. */
 
 @keyframes hero-in {
   from { opacity: 0; transform: translateY(20px); }
@@ -29,7 +30,7 @@
     overflow: hidden;
     min-height: 100svh;
     flex-direction: column;
-    background: #021534;
+    background: var(--color-navy-900);
     color: #fff;
   }
 
@@ -46,8 +47,16 @@
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(90deg, rgb(2 21 52 / 0.8), rgb(2 21 52 / 0.3) 75%),
-      linear-gradient(0deg, rgb(2 21 52 / 0.75), transparent 45%);
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-navy-900) 80%, transparent),
+        color-mix(in srgb, var(--color-navy-900) 30%, transparent) 75%
+      ),
+      linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--color-navy-900) 75%, transparent),
+        transparent 45%
+      );
   }
 
   .hero-content {
@@ -114,12 +123,33 @@
     border-radius: 999px;
     padding-inline: 1.75rem;
     font-weight: 600;
-    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s,
+      box-shadow 0.4s var(--ease-out-expo),
+      transform 0.4s var(--ease-out-expo);
   }
-  .hero-button-solid { background: #fff; color: #021534; }
-  .hero-button-solid:hover { background: #064b75; color: #fff; }
-  .hero-button-line { border-color: rgb(255 255 255 / 0.45); color: #fff; }
-  .hero-button-line:hover { border-color: #fff; }
+
+  /* Main call to action: brand gold with navy text */
+  .hero-button-solid {
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
+  .hero-button-solid:hover {
+    background: var(--color-gold-400);
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-button-line {
+    border-color: rgb(255 255 255 / 0.45);
+    color: #fff;
+  }
+  .hero-button-line:hover {
+    border-color: var(--color-gold-400);
+    color: var(--color-gold-300);
+  }
 
   .hero-phone {
     margin-top: 1.25rem;
@@ -129,7 +159,11 @@
   .hero-phone a {
     color: #fff;
     text-decoration: underline;
+    text-decoration-color: var(--color-gold-400);
     text-underline-offset: 4px;
+  }
+  .hero-phone a:hover {
+    color: var(--color-gold-300);
   }
 
   /* ---------------- Looping services strip ---------------- */
@@ -174,13 +208,18 @@
     opacity: 0.8;
     transition: opacity 0.25s;
   }
+  .hero-group a svg {
+    color: var(--color-gold-400);
+  }
   .hero-group a:hover,
   .hero-group a:focus-visible { opacity: 1; }
 
-  .hero a:focus-visible { outline-color: #fff; }
+  .hero a:focus-visible { outline-color: var(--color-gold-300); }
 
   @media (max-width: 1023px) {
-    .hero-overlay { background: rgb(2 21 52 / 0.68); }
+    .hero-overlay {
+      background: color-mix(in srgb, var(--color-navy-900) 68%, transparent);
+    }
     .hero-content { padding-top: calc(var(--header-height) + 2rem); }
   }
 
@@ -199,5 +238,4 @@
   }
 }
 
-/* Second headline line stands out */
-.hero-line ~ .hero-line { color: #6cc4f5; }
+/* Second

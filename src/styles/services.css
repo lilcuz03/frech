@@ -1,9 +1,10 @@
-/* SERVICES (src/styles/services.css, imported by sections/home/Services.tsx) */
+/* SERVICES (src/styles/services.css, imported by sections/home/Services.tsx)
+   Colours come from the tokens in globals.css. */
 
 @layer components {
   .services {
     background: #fff;
-    color: #021534;
+    color: var(--color-navy-900);
     padding-block: clamp(4.5rem, 10vw, 8rem);
   }
 
@@ -15,16 +16,26 @@
 
   .services-title {
     max-width: 11ch;
-    color: #021534;
+    color: var(--color-navy-900);
     font-size: clamp(2rem, 3vw + 1rem, 3.5rem);
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.08;
   }
+  /* Short gold rule under the heading */
+  .services-title::after {
+    content: "";
+    display: block;
+    width: 4rem;
+    height: 3px;
+    margin-top: 1.25rem;
+    border-radius: 2px;
+    background: var(--color-gold-500);
+  }
 
   .services-lead {
     max-width: 26rem;
-    color: #75777f;
+    color: var(--color-steel-600);
     font-size: 1.0625rem;
     line-height: 1.6;
   }
@@ -36,13 +47,16 @@
     gap: 0.5rem;
     margin-top: 1.5rem;
     border-radius: 999px;
-    background: #021534;
+    background: var(--color-navy-900);
     padding-inline: 1.75rem;
     color: #fff;
     font-weight: 600;
-    transition: background-color 0.25s;
+    transition: background-color 0.25s, color 0.25s;
   }
-  .services-button:hover { background: #064b75; }
+  .services-button:hover {
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
 
   .services-grid {
     display: grid;
@@ -51,12 +65,25 @@
 
   .service-card { display: block; }
 
+  /* Until a photo is added, the tile shows the branded navy gradient */
   .service-media {
     position: relative;
     overflow: hidden;
     aspect-ratio: 4 / 5;
     border-radius: 16px;
-    background: #021534;
+    background: var(--gradient-premium-dark);
+  }
+  /* Gold line draws in along the bottom edge on hover */
+  .service-media::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: 4px;
+    background: var(--color-gold-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-out-expo);
   }
   .service-settle { position: absolute; inset: 0; }
   .service-image {
@@ -68,38 +95,44 @@
     position: absolute;
     right: 1rem;
     bottom: 1rem;
+    z-index: 2;
     display: grid;
     width: 3rem;
     height: 3rem;
     place-items: center;
     border-radius: 999px;
     background: #fff;
-    color: #021534;
+    color: var(--color-navy-900);
     transition: transform 0.45s var(--ease-out-expo), background-color 0.3s,
       color 0.3s;
   }
 
   .service-name {
     margin-top: 1.25rem;
-    color: #021534;
+    color: var(--color-navy-900);
     font-size: 1.375rem;
     font-weight: 600;
     letter-spacing: -0.02em;
+    transition: color 0.3s;
   }
   .service-summary {
     margin-top: 0.4rem;
-    color: #75777f;
+    color: var(--color-steel-600);
     line-height: 1.55;
   }
 
   .service-card:hover .service-image,
   .service-card:focus-visible .service-image { transform: scale(1.07); }
+  .service-card:hover .service-media::after,
+  .service-card:focus-visible .service-media::after { transform: scaleX(1); }
   .service-card:hover .service-arrow,
   .service-card:focus-visible .service-arrow {
-    background: #064b75;
-    color: #fff;
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
     transform: rotate(45deg);
   }
+  .service-card:hover .service-name,
+  .service-card:focus-visible .service-name { color: var(--color-azure-500); }
 
   @media (min-width: 640px) {
     .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

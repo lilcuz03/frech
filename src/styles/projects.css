@@ -1,9 +1,10 @@
-/* RECENT WORK (src/styles/projects.css, imported by sections/home/Projects.tsx) */
+/* RECENT WORK (src/styles/projects.css, imported by sections/home/Projects.tsx)
+   Colours come from the tokens in globals.css. */
 
 @layer components {
   .projects {
     background: #fff;
-    color: #021534;
+    color: var(--color-navy-900);
     padding-block: clamp(4.5rem, 10vw, 8rem);
   }
 
@@ -16,18 +17,29 @@
     margin-bottom: 2.5rem;
   }
   .projects-title {
-    color: #021534;
+    color: var(--color-navy-900);
     font-size: clamp(2rem, 3vw + 1rem, 3.5rem);
     font-weight: 600;
     letter-spacing: -0.03em;
   }
+  /* Short gold rule under the heading */
+  .projects-title::after {
+    content: "";
+    display: block;
+    width: 4rem;
+    height: 3px;
+    margin-top: 1.25rem;
+    border-radius: 2px;
+    background: var(--color-gold-500);
+  }
 
+  /* Tab switcher: the active tab is a gold pill */
   .projects-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
     border-radius: 999px;
-    background: #f4f5f7;
+    background: var(--color-steel-100);
     padding: 0.35rem;
   }
   .projects-tab {
@@ -39,13 +51,13 @@
     cursor: pointer;
     transition: color 0.3s;
   }
-  .projects-tab[aria-pressed="true"] { color: #fff; }
+  .projects-tab[aria-pressed="true"] { color: var(--color-navy-950); }
   .projects-tab > span:last-child { position: relative; }
   .projects-pill {
     position: absolute;
     inset: 0;
     border-radius: 999px;
-    background: #021534;
+    background: var(--color-gold-500);
   }
 
   .compare {
@@ -53,7 +65,7 @@
     overflow: hidden;
     aspect-ratio: 4 / 5;
     border-radius: 24px;
-    background: #021534;
+    background: var(--color-navy-900);
     user-select: none;
   }
   @media (min-width: 768px) {
@@ -65,22 +77,31 @@
   .compare-layer { position: absolute; inset: 0; }
 
   /* Gradients stand in until the photos are added */
-  .compare-before { background: linear-gradient(135deg, #75777f, #3b3e48); }
-  .compare-after { background: linear-gradient(135deg, #0a6aa1, #021534); }
+  .compare-before {
+    background: linear-gradient(135deg, var(--color-steel-500), var(--color-steel-700));
+  }
+  .compare-after {
+    background: linear-gradient(135deg, var(--color-azure-500), var(--color-navy-900));
+  }
   .compare-image { object-fit: cover; }
 
   .compare-label {
     position: absolute;
     top: 1rem;
     border-radius: 999px;
-    background: rgb(2 21 52 / 0.7);
+    background: color-mix(in srgb, var(--color-navy-900) 70%, transparent);
     padding: 0.4rem 1rem;
     color: #fff;
     font-size: 0.875rem;
     font-weight: 600;
   }
   .compare-before .compare-label { left: 1rem; }
-  .compare-after .compare-label { right: 1rem; }
+  /* "After" is the result, so it gets the gold */
+  .compare-after .compare-label {
+    right: 1rem;
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
 
   .compare-divider {
     position: absolute;
@@ -100,8 +121,9 @@
     height: 3.25rem;
     place-items: center;
     border-radius: 999px;
-    background: #fff;
-    color: #021534;
+    background: var(--color-gold-500);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-navy-900) 35%, transparent);
+    color: var(--color-navy-950);
     transform: translate(-50%, -50%);
   }
 
@@ -116,7 +138,7 @@
     touch-action: pan-y;
   }
   .compare:has(.compare-input:focus-visible) {
-    outline: 3px solid #064b75;
+    outline: 3px solid var(--color-gold-500);
     outline-offset: 3px;
   }
 
@@ -136,11 +158,14 @@
     align-items: center;
     gap: 0.5rem;
     border-radius: 999px;
-    background: #021534;
+    background: var(--color-navy-900);
     padding-inline: 1.75rem;
     color: #fff;
     font-size: 1rem;
-    transition: background-color 0.25s;
+    transition: background-color 0.25s, color 0.25s;
   }
-  .projects-button:hover { background: #064b75; }
+  .projects-button:hover {
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
 }

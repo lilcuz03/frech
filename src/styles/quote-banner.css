@@ -1,4 +1,5 @@
-/* QUOTE BANNER (src/styles/quote-banner.css, imported by QuoteBanner.tsx) */
+/* QUOTE BANNER (src/styles/quote-banner.css, imported by QuoteBanner.tsx)
+   Colours come from the tokens in globals.css. */
 
 @keyframes quote-glow {
   from { transform: translate(-18%, -8%); }
@@ -19,26 +20,35 @@
     align-items: center;
     overflow: hidden;
     border-radius: 24px;
-    background: linear-gradient(160deg, #021534 35%, #064b75);
+    background: linear-gradient(
+      160deg,
+      var(--color-navy-900) 35%,
+      var(--color-azure-600)
+    );
     padding: clamp(4rem, 9vw, 7.5rem) 1.5rem;
     color: #fff;
     text-align: center;
   }
-  /* A soft light that slowly moves across the panel */
+  /* A soft gold light that slowly moves across the panel */
   .quote-panel::before {
     content: "";
     position: absolute;
     inset: -30%;
     z-index: -1;
-    background: radial-gradient(40% 45% at 50% 50%, rgb(20 130 190 / 0.45), transparent 70%);
+    background: radial-gradient(
+      40% 45% at 50% 50%,
+      color-mix(in srgb, var(--color-gold-500) 26%, transparent),
+      transparent 70%
+    );
     animation: quote-glow 10s ease-in-out infinite alternate;
   }
 
+  /* Roofline drawn in gold, after the logo */
   .quote-roof {
     width: clamp(9rem, 20vw, 15rem);
     margin-bottom: 2rem;
     fill: none;
-    stroke: #fff;
+    stroke: var(--color-gold-400);
     stroke-width: 3;
     stroke-linecap: square;
   }
@@ -73,19 +83,42 @@
     border-radius: 999px;
     padding-inline: 1.75rem;
     font-weight: 600;
-    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s,
+      box-shadow 0.4s var(--ease-out-expo),
+      transform 0.4s var(--ease-out-expo);
   }
-  .quote-solid { background: #fff; color: #021534; }
-  .quote-solid:hover { background: #064b75; color: #fff; }
+
+  /* Main call to action: brand gold with navy text */
+  .quote-solid {
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
+  .quote-solid:hover {
+    background: var(--color-gold-400);
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-2px);
+  }
+
   .quote-line { border-color: rgb(255 255 255 / 0.45); }
-  .quote-line:hover { border-color: #fff; }
+  .quote-line:hover {
+    border-color: var(--color-gold-400);
+    color: var(--color-gold-300);
+  }
 
   .quote-phone {
     margin-top: 1.25rem;
     color: rgb(255 255 255 / 0.75);
   }
-  .quote-phone a { text-decoration: underline; text-underline-offset: 4px; }
-  .quote a:focus-visible { outline-color: #fff; }
+  .quote-phone a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold-400);
+    text-underline-offset: 4px;
+  }
+  .quote-phone a:hover { color: var(--color-gold-300); }
+  .quote a:focus-visible { outline-color: var(--color-gold-300); }
 
   @media (prefers-reduced-motion: reduce) {
     .quote-panel::before { animation: none; }

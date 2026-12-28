@@ -1,14 +1,20 @@
-/* CONTACT (src/styles/contact.css, imported by app/contact/page.tsx) */
+/* CONTACT (src/styles/contact.css, imported by app/contact/page.tsx)
+   Colours come from the tokens in globals.css. */
 
 @layer components {
   .contact {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: linear-gradient(160deg, #021534 45%, #064b75);
+    background: linear-gradient(
+      160deg,
+      var(--color-navy-900) 45%,
+      var(--color-azure-600)
+    );
     color: #fff;
     padding-block: calc(var(--header-height) + 3rem) 5rem;
   }
+  /* Soft gold light that drifts across the panel */
   .contact::before {
     content: "";
     position: absolute;
@@ -17,7 +23,11 @@
     z-index: -1;
     width: 70%;
     height: 80%;
-    background: radial-gradient(closest-side, rgb(20 130 190 / 0.5), transparent);
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-gold-500) 24%, transparent),
+      transparent
+    );
     animation: contact-glow 11s ease-in-out infinite alternate;
   }
   /* Blueprint grid that slowly drifts (desktop) */
@@ -34,6 +44,7 @@
     animation: contact-grid 14s linear infinite;
   }
 
+  /* The building site that draws itself, now in gold line art */
   .contact-site {
     position: absolute;
     right: 0;
@@ -44,7 +55,7 @@
     width: 100%;
     max-height: 70%;
     fill: none;
-    stroke: rgb(255 255 255 / 0.2);
+    stroke: color-mix(in srgb, var(--color-gold-400) 32%, transparent);
     stroke-width: 2;
   }
   .site-line {
@@ -98,7 +109,7 @@
   }
   .contact-numbers li:nth-child(2) { animation-delay: 0.85s; }
   .contact-numbers li:hover {
-    border-color: rgb(255 255 255 / 0.45);
+    border-color: var(--color-gold-400);
     background: rgb(255 255 255 / 0.12);
   }
   .contact-numbers li > span { flex: 1; font-size: 1.125rem; font-weight: 600; }
@@ -111,16 +122,26 @@
     place-items: center;
     border: 1px solid rgb(255 255 255 / 0.35);
     border-radius: 999px;
-    transition: transform 0.3s var(--ease-out-expo);
+    transition: transform 0.3s var(--ease-out-expo), border-color 0.3s,
+      color 0.3s;
   }
   .contact-round:hover { transform: scale(1.1); }
-  .contact-round-solid { border-color: #fff; background: #fff; color: #021534; }
+  .contact-round:not(.contact-round-solid):hover {
+    border-color: var(--color-gold-400);
+    color: var(--color-gold-300);
+  }
+  /* WhatsApp button in brand gold */
+  .contact-round-solid {
+    border-color: var(--color-gold-500);
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
   /* Soft pulse ring to draw the eye to WhatsApp */
   .contact-round-solid::after {
     content: "";
     position: absolute;
     inset: 0;
-    border: 2px solid #fff;
+    border: 2px solid var(--color-gold-400);
     border-radius: inherit;
     animation: contact-pulse 2.4s ease-out infinite;
   }
@@ -132,17 +153,20 @@
     margin-top: 1.5rem;
     animation: contact-rise 0.9s var(--ease-out-expo) 1s both;
   }
-  .contact a:focus-visible { outline-color: #fff; }
-  .contact-card a:focus-visible { outline-color: #064b75; }
+  .contact-mail:hover { color: var(--color-gold-300); }
+  .contact a:focus-visible { outline-color: var(--color-gold-300); }
+  .contact-card a:focus-visible { outline-color: var(--color-azure-500); }
 
+  /* White form card with a gold edge along the top */
   .contact-card {
     display: flex;
     min-height: 28rem;
     flex-direction: column;
     border-radius: 24px;
     background: #fff;
+    box-shadow: inset 0 4px 0 var(--color-gold-500);
     padding: clamp(1.5rem, 4vw, 2.75rem);
-    color: #021534;
+    color: var(--color-navy-900);
   }
   .contact-form { display: flex; flex: 1; flex-direction: column; gap: 2rem; }
 
@@ -151,10 +175,10 @@
     height: 4px;
     flex: 1;
     border-radius: 999px;
-    background: #e6e8ec;
+    background: var(--color-steel-100);
     transition: background-color 0.4s;
   }
-  .contact-progress span[data-on="true"] { background: #064b75; }
+  .contact-progress span[data-on="true"] { background: var(--color-gold-500); }
 
   .contact-step { display: grid; gap: 0.85rem; min-width: 0; }
   .contact-step legend {
@@ -176,17 +200,22 @@
     min-height: 3.25rem;
     border: 1px solid transparent;
     border-radius: 14px;
-    background: #f4f5f7;
+    background: var(--color-steel-50);
     padding: 0.8rem 1rem;
     font-size: 1rem;
     font-weight: 400;
+    transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
   }
-  .contact-step :is(input, textarea):focus { border-color: #064b75; background: #fff; }
+  .contact-step :is(input, textarea):focus {
+    border-color: var(--color-gold-500);
+    background: #fff;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold-500) 18%, transparent);
+  }
   .contact-step .contact-trap { position: absolute; left: -9999px; }
 
   .contact-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .contact-chips button {
-    border: 1px solid rgb(2 21 52 / 0.16);
+    border: 1px solid color-mix(in srgb, var(--color-navy-900) 16%, transparent);
     border-radius: 999px;
     padding: 0.7rem 1.15rem;
     font-size: 0.9375rem;
@@ -194,11 +223,12 @@
     cursor: pointer;
     transition: background-color 0.25s, color 0.25s, border-color 0.25s;
   }
-  .contact-chips button:hover { border-color: #064b75; }
+  .contact-chips button:hover { border-color: var(--color-gold-500); }
+  /* Chosen option: gold */
   .contact-chips button[aria-pressed="true"] {
-    border-color: #021534;
-    background: #021534;
-    color: #fff;
+    border-color: var(--color-gold-500);
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
   }
 
   .contact-nav { display: flex; align-items: center; gap: 1rem; margin-top: auto; }
@@ -207,7 +237,7 @@
     justify-self: start;
     align-items: center;
     gap: 0.45rem;
-    color: #064b75;
+    color: var(--color-azure-500);
     font-size: 0.9375rem;
     font-weight: 600;
     cursor: pointer;
@@ -219,14 +249,17 @@
     gap: 0.5rem;
     margin-left: auto;
     border-radius: 999px;
-    background: #021534;
+    background: var(--color-navy-900);
     padding-inline: 2rem;
     color: #fff;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.25s;
+    transition: background-color 0.25s, color 0.25s;
   }
-  .contact-next:hover { background: #064b75; }
+  .contact-next:hover {
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
   .contact-next:disabled { cursor: wait; opacity: 0.6; }
 
   .contact-done {
@@ -237,15 +270,15 @@
     text-align: center;
   }
   .contact-done .contact-next { margin-left: 0; }
-  .contact-done h2 { color: #021534; font-size: 2rem; }
+  .contact-done h2 { color: var(--color-navy-900); font-size: 2rem; }
   .contact-tick {
     display: grid;
     width: 4rem;
     height: 4rem;
     place-items: center;
     border-radius: 999px;
-    background: #021534;
-    color: #fff;
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
   }
 
   @media (min-width: 1024px) {
@@ -307,4 +340,4 @@
 
 /* Faded photo over the navy, so text stays readable */
 .contact-bg { z-index: -3; object-fit: cover; opacity: 0.25; }
-.contact-accent { color: #6cc4f5; }
+.contact-accent { color: var(--color-gold-400); }
