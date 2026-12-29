@@ -2,17 +2,8 @@ import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/lib/seo";
 
-// Add individual blog posts / project pages here (or map over your data files)
-const routes = [
-  "/",
-  "/services",
-  "/projects",
-  "/about",
-  "/testimonials",
-  "/faq",
-  "/blog",
-  "/contact",
-];
+// Add a page here once it has real content and noIndex is removed
+const routes = ["/", "/services", "/about", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((path) => ({

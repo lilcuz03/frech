@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
   BrickWall,
-  Check,
   Grid2x2,
   Layers,
   PaintRoller,
@@ -16,6 +14,7 @@ import {
 import { MotionConfig, motion } from "motion/react";
 
 import PageHero from "@/components/sections/Page-hero";
+import ServiceBento from "@/components/sections/services/ServiceBento";
 import { services } from "@/data/services";
 
 /* Extra detail for each main service, keyed by the ids in data/services.ts */
@@ -127,62 +126,7 @@ export default function ServicesList() {
         </nav>
       </PageHero>
 
-      <div className="sp-list">
-        {services.map((service) => (
-          <section
-            key={service.id}
-            id={service.id}
-            className="header-shell sp-row"
-            aria-labelledby={`${service.id}-title`}
-          >
-            <motion.div
-              className="sp-media"
-              initial={{ clipPath: "inset(12% 8% 12% 8% round 24px)" }}
-              whileInView={{ clipPath: "inset(0% 0% 0% 0% round 24px)" }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 1.1, ease: EASE }}
-            >
-              <Image
-                src={service.image}
-                alt={`${service.title} by TtFRECH`}
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="sp-image"
-                onError={(e) => (e.currentTarget.style.visibility = "hidden")}
-              />
-            </motion.div>
-
-            <motion.div
-              className="sp-copy"
-              {...reveal}
-            >
-              <h2 id={`${service.id}-title`}>{service.title}</h2>
-              <p>{service.summary}</p>
-              <ul>
-                {details[service.id]?.items.map((item) => (
-                  <li key={item}>
-                    <Check
-                      size={18}
-                      aria-hidden
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={`/contact?service=${details[service.id]?.quote}`}
-                className="sp-button"
-              >
-                Get a quote
-                <ArrowUpRight
-                  size={16}
-                  aria-hidden
-                />
-              </Link>
-            </motion.div>
-          </section>
-        ))}
-      </div>
+      <ServiceBento details={details} />
 
       <section
         className="sp-trades"

@@ -19,69 +19,127 @@
     color: var(--color-navy-950);
   }
 
-  .sp-list {
-    display: grid;
-    gap: clamp(4rem, 9vw, 8rem);
-    background: #fff;
-    padding-block: clamp(4rem, 9vw, 7rem);
-    color: var(--color-navy-900);
+  /* ---------- Service cards ---------- */
+  .bento {
+    background: var(--gradient-premium-light);
+    padding-block: clamp(2rem, 4vw, 3rem) 0;
   }
-  .sp-row { display: grid; gap: 2rem; align-items: center; scroll-margin-top: 7rem; }
+  .bento-grid { display: grid; gap: 1.25rem; }
 
-  /* Until a photo is added, the tile shows the branded navy gradient */
-  .sp-media {
+  .bento-card {
     position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 27rem;
+    flex-direction: column;
+    justify-content: space-between;
     overflow: hidden;
-    aspect-ratio: 4 / 3;
+    scroll-margin-top: 1rem;
     border-radius: 24px;
-    background: var(--gradient-premium-dark);
+    background: var(--color-navy-950);
+    color: #fff;
   }
-  .sp-image { object-fit: cover; }
+  /* Light that follows the pointer */
+  .bento-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(
+      22rem circle at var(--x, 50%) var(--y, 50%),
+      rgb(201 174 120 / 0.18),
+      transparent 60%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .bento-card:hover::after { opacity: 1; }
 
-  .sp-copy h2 {
-    color: var(--color-navy-900);
-    font-size: clamp(1.75rem, 2vw + 1rem, 3rem);
-    font-weight: 600;
+  /* Faint blueprint grid behind the drawing */
+  .bento-visual {
+    position: relative;
+    display: grid;
+    min-height: 13rem;
+    flex: 1;
+    place-items: center;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    animation: bento-grid 12s linear infinite;
+  }
+  .bento-art {
+    width: min(18rem, 75%);
+    fill: none;
+    stroke: var(--color-gold-400);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .bento-art path {
+    stroke-dasharray: 1;
+    animation: bento-draw 9s ease-in-out infinite both;
+  }
+  .bento-image { object-fit: cover; transition: scale 0.8s var(--ease-out-expo); }
+  .bento-card:hover .bento-image { scale: 1.06; }
+
+  /* With a photo, the text sits on top of it */
+  .bento-card[data-photo="true"] .bento-visual { position: absolute; inset: 0; z-index: -2; }
+  .bento-card[data-photo="true"] { justify-content: flex-end; }
+  .bento-card[data-photo="true"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgb(3 10 30 / 0.92) 25%, transparent 75%);
+  }
+
+  .bento-copy { padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .bento-copy h2 {
+    color: #fff;
+    font-size: clamp(1.5rem, 1.5vw + 1rem, 2.25rem);
+    font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.12;
   }
-  /* Short gold rule under each service name */
-  .sp-copy h2::after {
-    content: "";
-    display: block;
-    width: 3rem;
-    height: 3px;
-    margin-top: 1rem;
-    border-radius: 2px;
-    background: var(--color-gold-500);
+  .bento-copy p { max-width: 32rem; margin-top: 0.6rem; color: rgb(255 255 255 / 0.75); }
+  .bento-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
   }
-  .sp-copy > p {
-    max-width: 30rem;
-    margin-top: 1rem;
-    color: var(--color-steel-600);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-  .sp-copy ul { display: grid; gap: 0.7rem; margin-top: 1.75rem; }
-  .sp-copy li { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
-  .sp-copy li svg { color: var(--color-gold-600); }
-
-  .sp-button {
-    display: inline-flex;
-    min-height: 3.25rem;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 2rem;
+  .bento-foot ul { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .bento-foot li {
+    border: 1px solid rgb(255 255 255 / 0.22);
     border-radius: 999px;
-    background: var(--color-navy-900);
-    padding-inline: 1.75rem;
-    color: #fff;
-    font-weight: 600;
-    transition: background-color 0.25s, color 0.25s;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8125rem;
   }
-  .sp-button:hover {
+  .bento-link {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 999px;
     background: var(--color-gold-500);
     color: var(--color-navy-950);
+    transition: rotate 0.35s, background-color 0.25s;
+  }
+  .bento-link:hover { background: #fff; rotate: 45deg; }
+  .bento-card a:focus-visible { outline-color: #fff; }
+
+  @media (min-width: 1024px) {
+    .bento-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    /* Wide and narrow cards alternate: 7+5, 5+7, 6+6 */
+    .bento-card:nth-child(1), .bento-card:nth-child(4) { grid-column: span 7; }
+    .bento-card:nth-child(2), .bento-card:nth-child(3) { grid-column: span 5; }
+    .bento-card:nth-child(n + 5) { grid-column: span 6; }
   }
 
   /* Single-trade cards */
@@ -134,10 +192,15 @@
   .sp-trade:hover .sp-trade-arrow,
   .sp-trade:focus-visible .sp-trade-arrow { color: var(--color-gold-400); }
   .sp-trade:hover .sp-trade-arrow { rotate: 45deg; }
+}
 
-  @media (min-width: 1024px) {
-    .sp-row { grid-template-columns: 1fr 1fr; gap: 5rem; }
-    /* Photo switches sides on every other row */
-    .sp-row:nth-child(even) .sp-media { order: 2; }
-  }
+@keyframes bento-grid { to { background-position: 32px 32px; } }
+@keyframes bento-draw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  5% { opacity: 1; }
+  30%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bento-visual, .bento-art path { animation: none; }
 }

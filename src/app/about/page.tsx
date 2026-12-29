@@ -1,20 +1,25 @@
+import AboutContent from "@/components/sections/about/AboutContent";
 import PageHero from "@/components/sections/Page-hero";
+import QuoteBanner from "@/components/sections/home/QuoteBanner";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "About Us",
   description:
-    "Durban builders for homes and commercial properties across KwaZulu-Natal.",
+    "TtFRECH Renovators & Investments builds and renovates homes and commercial properties in Durban and across KwaZulu-Natal.",
   path: "/about",
-  noIndex: true,
 });
 
 export default function AboutPage() {
   return (
-    <PageHero
-      title="About"
-      accent="TtFRECH."
-      lead="Durban builders for homes and commercial properties across KwaZulu-Natal."
-    />
+    <>
+      <PageHero
+        title="The people behind"
+        accent="the build."
+        lead="Durban builders for homes and commercial properties across KwaZulu-Natal."
+      />
+      <AboutContent />
+      <QuoteBanner />
+    </>
   );
 }

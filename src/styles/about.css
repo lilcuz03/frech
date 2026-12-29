@@ -1,0 +1,132 @@
+/* ABOUT PAGE (src/styles/about.css, imported by sections/about/AboutContent.tsx) */
+
+@keyframes about-spin { to { rotate: 360deg; } }
+@keyframes about-drift { to { background-position: 100% 100%; } }
+
+@layer components {
+  .about-story,
+  .about-values {
+    background: #fff;
+    color: var(--color-navy-900);
+    padding-block: clamp(4.5rem, 9vw, 7rem);
+  }
+
+  .about-heading {
+    color: inherit;
+    font-size: clamp(2rem, 3vw + 1rem, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+  .about-heading em { display: block; color: var(--color-gold-600); font-style: normal; }
+
+  .about-split { display: grid; gap: 2.5rem; }
+  .about-text { max-width: 34rem; }
+  .about-text p { font-size: 1.125rem; line-height: 1.7; }
+  .about-text p + p { margin-top: 1rem; }
+  .about-years { display: flex; align-items: center; gap: 1.25rem; margin-top: 2.5rem; }
+  .about-years span { display: grid; font-size: 0.875rem; }
+  .about-years strong { font-family: var(--font-heading); font-size: 2rem; }
+  .about-years i {
+    height: 2px;
+    flex: 1;
+    background: var(--color-gold-500);
+    transform-origin: left;
+  }
+
+  .about-team {
+    background: var(--gradient-premium-dark);
+    color: #fff;
+    padding-block: clamp(4.5rem, 9vw, 7rem);
+  }
+  .about-team .about-heading em { color: var(--color-gold-400); }
+  .about-people { display: grid; gap: 1.25rem; margin-top: 3rem; }
+
+  .person {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    aspect-ratio: 3 / 4;
+    align-items: flex-end;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 24px;
+    transition: transform 0.25s ease-out, border-color 0.3s;
+  }
+  .person:hover { border-color: var(--color-gold-400); }
+
+  /* Placeholder: moving gradient, spinning ring and initials */
+  .person-art {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: grid;
+    place-items: center;
+    padding-bottom: 30%;
+    background: linear-gradient(135deg, #041332, #0d3a6b, #041332 55%, #6d5a2f);
+    background-size: 260% 260%;
+    animation: about-drift 9s ease-in-out infinite alternate;
+  }
+  .person-ring,
+  .person-initials { grid-area: 1 / 1; }
+  .person-ring {
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 999px;
+    background: conic-gradient(transparent 20%, var(--color-gold-400), transparent 80%);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    animation: about-spin 5s linear infinite;
+  }
+  .person-initials { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; }
+  .person-photo { z-index: -1; object-fit: cover; }
+
+  .person-info {
+    width: 100%;
+    background: linear-gradient(0deg, rgb(2 10 28 / 0.95) 55%, transparent);
+    padding: 4rem 1.5rem 1.5rem;
+  }
+  .person-info span { color: var(--color-gold-400); font-size: 0.8125rem; font-weight: 600; }
+  .person-info h3 { margin-top: 0.25rem; color: #fff; font-size: 1.25rem; font-weight: 600; }
+  .person-info p { margin-top: 0.5rem; color: rgb(255 255 255 / 0.75); font-size: 0.9375rem; line-height: 1.5; }
+
+  .about-values ul:not(.about-areas ul) { display: grid; gap: 1rem; margin-top: 3rem; }
+  .about-values > div > ul > li {
+    border-top: 2px solid rgb(4 19 50 / 0.12);
+    padding-top: 1.5rem;
+  }
+  .about-values li svg { color: var(--color-gold-600); }
+  .about-values > div > ul h3 { margin-top: 1rem; color: inherit; font-size: 1.25rem; font-weight: 600; }
+  .about-values > div > ul p { margin-top: 0.35rem; opacity: 0.7; line-height: 1.5; }
+
+  .about-areas { margin-top: 4rem; }
+  .about-areas h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .about-areas ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .about-areas li {
+    border: 1px solid rgb(4 19 50 / 0.16);
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 640px) {
+    .about-people,
+    .about-values > div > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .about-split { grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .about-people,
+    .about-values > div > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .person-art,
+    .person-ring { animation: none; }
+  }
+}

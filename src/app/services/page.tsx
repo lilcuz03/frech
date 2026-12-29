@@ -1,3 +1,4 @@
+import QuoteBanner from "@/components/sections/home/QuoteBanner";
 import ServicesList from "@/components/sections/services/ServicesList";
 import { createMetadata } from "@/lib/seo";
 import "@/styles/services-page.css";
@@ -10,5 +11,10 @@ export const metadata = createMetadata({
 });
 
 export default function ServicesPage() {
-  return <ServicesList />;
+  return (
+    <>
+      <ServicesList />
+      <QuoteBanner />
+    </>
+  );
 }
