@@ -181,6 +181,305 @@ export const posts: Post[] = [
       },
     ],
   },
+  {
+    slug: "do-i-need-approved-plans-to-renovate-in-durban",
+    title: "Do I need approved plans to renovate in Durban?",
+    excerpt:
+      "When eThekwini requires plans, who may draw them and what to sort out before work starts.",
+    category: "Planning",
+    date: "2026-12-30",
+    quote: "renovation",
+    blocks: [
+      {
+        type: "p",
+        text: "Often, yes. New buildings need approved plans from eThekwini Municipality, and many additions and alterations do too. Confirm what applies to your job before any work starts.",
+      },
+      {
+        type: "h2",
+        text: "Work that usually needs a plan",
+      },
+      {
+        type: "ul",
+        items: [
+          "A new house or outbuilding",
+          "Extensions and extra rooms",
+          "Changes to the structure, such as removing walls or altering the roof",
+        ],
+      },
+      {
+        type: "p",
+        text: "Some smaller jobs are treated as minor building works and follow a simpler process. Painting and like-for-like repairs are usually very different from building something new, but check with the municipality if you are unsure.",
+      },
+      {
+        type: "h2",
+        text: "Who can draw and submit plans",
+      },
+      {
+        type: "p",
+        text: "eThekwini's guide to building plans says only people registered with the South African Council for the Architectural Profession (SACAP) may draw and submit them. Ask for the registration number.",
+      },
+      {
+        type: "h2",
+        text: "Why it matters",
+      },
+      {
+        type: "p",
+        text: "Building without approval can lead to prosecution. It can also cause delays when you want to sell or insure the property.",
+      },
+      {
+        type: "tip",
+        text: "Ask your builder early who is responsible for the plans, and do not let work start until you have the approval you need. Home complexes and estates may have their own rules as well.",
+      },
+    ],
+  },
+  {
+    slug: "house-renovation-costs-what-affects-the-price",
+    title: "What does it cost to renovate a house?",
+    excerpt:
+      "Why online rates differ so much, and what really moves the price of your renovation.",
+    category: "Budgeting",
+    date: "2026-12-30",
+    quote: "renovation",
+    blocks: [
+      {
+        type: "p",
+        text: "There is no reliable single rate. The price depends on your house, the scope of work and the finishes you choose, so a site visit and a written quote are the only dependable figures.",
+      },
+      {
+        type: "h2",
+        text: "Why online rates differ so much",
+      },
+      {
+        type: "p",
+        text: "Published rates per square metre vary enormously. Some include only finishes, while others include structural work, professional fees or high-end fittings. Compare them with care.",
+      },
+      {
+        type: "h2",
+        text: "What moves the price",
+      },
+      {
+        type: "ul",
+        items: [
+          "Wet areas such as kitchens and bathrooms",
+          "Structural changes, including walls and roofs",
+          "The level of finishes and fittings",
+          "The condition of existing plumbing, wiring and waterproofing",
+          "Plans, approvals and professional fees",
+          "Access to the site",
+        ],
+      },
+      {
+        type: "h2",
+        text: "How to budget",
+      },
+      {
+        type: "ul",
+        items: [
+          "Write down what you must have and what would be nice",
+          "Choose finishes before asking for a final price",
+          "Keep money aside for problems found once work starts",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Compare quotes line by line. A cheaper total may simply leave something out.",
+      },
+    ],
+  },
+  {
+    slug: "do-i-need-nhbrc-enrolment-for-a-new-house",
+    title: "Does my new house need NHBRC enrolment?",
+    excerpt: "What enrolment is, when it must happen and what it covers.",
+    category: "Planning",
+    date: "2026-12-30",
+    quote: "new-build",
+    blocks: [
+      {
+        type: "p",
+        text: "Generally, yes. Under the law in force, a new home must be enrolled with the National Home Builders Registration Council (NHBRC) by a registered home builder before construction starts.",
+      },
+      {
+        type: "h2",
+        text: "Timing",
+      },
+      {
+        type: "p",
+        text: "Builders are expected to enrol at least 15 days before building begins, and construction may only start once the enrolment certificate has been issued.",
+      },
+      {
+        type: "h2",
+        text: "What it gives you",
+      },
+      {
+        type: "ul",
+        items: [
+          "Inspections during construction",
+          "A complaints process",
+          "Warranty cover for major structural defects for five years from occupation",
+        ],
+      },
+      {
+        type: "h2",
+        text: "What about renovations and additions?",
+      },
+      {
+        type: "p",
+        text: "The current scheme is aimed at new homes. The Housing Consumer Protection Act of 2024 is set to widen it to cover renovations, but at the time of writing it had not yet come into effect.",
+      },
+      {
+        type: "h2",
+        text: "Owner builders",
+      },
+      {
+        type: "p",
+        text: "If you plan to build your own home, ask the NHBRC about the exemption process before you start.",
+      },
+      {
+        type: "tip",
+        text: "Ask to see your builder's NHBRC registration and the enrolment certificate for your home. Rules change, so confirm the current position with the NHBRC.",
+      },
+    ],
+  },
+  {
+    slug: "electrical-compliance-certificate-after-renovating",
+    title: "Do I need an electrical certificate after renovating?",
+    excerpt:
+      "Why new wiring needs its own certificate and who is allowed to issue it.",
+    category: "Electrical",
+    date: "2026-12-30",
+    quote: "electrical",
+    blocks: [
+      {
+        type: "p",
+        text: "If your renovation changes the electrical installation, you need a certificate of compliance that covers the new work. An older certificate does not cover later alterations.",
+      },
+      {
+        type: "h2",
+        text: "Who can issue it",
+      },
+      {
+        type: "p",
+        text: "Only a suitably registered electrical person can issue a certificate. Ask to see their registration before work starts.",
+      },
+      {
+        type: "h2",
+        text: "Your options",
+      },
+      {
+        type: "ul",
+        items: [
+          "A supplementary certificate for the altered work",
+          "A new certificate after the whole installation has been checked",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Why keep it",
+      },
+      {
+        type: "p",
+        text: "As the owner, you should be able to produce a valid certificate. Insurers may ask for it, and you will need one when you sell.",
+      },
+      {
+        type: "tip",
+        text: "Agree in writing who will provide the certificate, and ask for it at handover.",
+      },
+    ],
+  },
+  {
+    slug: "what-a-written-building-quote-should-include",
+    title: "What should a written building quote include?",
+    excerpt: "A checklist for comparing quotes before you say yes.",
+    category: "Budgeting",
+    date: "2026-12-30",
+    quote: "other",
+    blocks: [
+      {
+        type: "p",
+        text: "A good quote says exactly what will be done, what it costs, what is left out and how you will pay. If it is a single total with no detail, ask for more.",
+      },
+      {
+        type: "h2",
+        text: "Check for these",
+      },
+      {
+        type: "ul",
+        items: [
+          "The builder's name, contact details and company registration number",
+          "A description of each part of the work",
+          "Materials and finishes, and who supplies them",
+          "The total price and whether VAT applies",
+          "Deposit and payment stages",
+          "Start date and expected duration",
+          "What is excluded",
+          "How changes and extras are approved",
+          "Who handles plans, certificates and rubble removal",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Before you accept",
+      },
+      {
+        type: "ul",
+        items: [
+          "Ask how long the price is valid",
+          "Ask what happens if hidden damage is found",
+          "Ask to see previous work or speak to a past client",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Link payments to completed stages of work, and put every change in writing.",
+      },
+    ],
+  },
+  {
+    slug: "common-surprises-during-a-renovation",
+    title: "What surprises come up during a renovation?",
+    excerpt:
+      "The hidden problems that add time and cost, and how to prepare for them.",
+    category: "Renovation",
+    date: "2026-12-30",
+    quote: "renovation",
+    blocks: [
+      {
+        type: "p",
+        text: "The usual surprises are hidden damp, old plumbing, unsafe wiring and roof leaks. They often only show once walls, floors or ceilings are opened.",
+      },
+      {
+        type: "h2",
+        text: "What to look out for",
+      },
+      {
+        type: "ul",
+        items: [
+          "Damp and failed waterproofing",
+          "Corroded or leaking pipes",
+          "Old or overloaded wiring",
+          "Damaged roof timbers",
+          "Cracks that point to movement",
+          "Earlier work done without approval",
+        ],
+      },
+      {
+        type: "h2",
+        text: "How to prepare",
+      },
+      {
+        type: "ul",
+        items: [
+          "Have the property inspected before pricing",
+          "Keep money and time aside for extras",
+          "Agree how new findings will be quoted and approved",
+        ],
+      },
+      {
+        type: "tip",
+        text: "If something is found mid-job, ask for photos and a written price before the extra work goes ahead.",
+      },
+    ],
+  },
 ];
 
 /* Helpers */
