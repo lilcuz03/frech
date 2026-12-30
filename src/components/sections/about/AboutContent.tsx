@@ -27,8 +27,8 @@ const team = [
     id: "tafadzwa",
     initials: "TC",
     name: "Tafadzwa Chiripanyanga",
-    role: "MD & Head of Operations",
-    text: "Keeps projects organised and moving from planning to handover.",
+    role: "MD, Operations & Marketing",
+    text: "Keeps projects organised and moving from planning to handover, and looks after the brand and website.",
   },
   {
     id: "tinotenda",

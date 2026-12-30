@@ -2,7 +2,7 @@ import AboutContent from "@/components/sections/about/AboutContent";
 import PageHero from "@/components/sections/Page-hero";
 import QuoteBanner from "@/components/sections/home/QuoteBanner";
 import { createMetadata } from "@/lib/seo";
-
+import AboutCredentials from "@/components/sections/about/AboutCredentials";
 export const metadata = createMetadata({
   title: "About Us",
   description:
@@ -18,6 +18,7 @@ export default function AboutPage() {
         accent="the build."
         lead="Durban builders for homes and commercial properties across KwaZulu-Natal."
       />
+      <AboutCredentials />
       <AboutContent />
       <QuoteBanner />
     </>

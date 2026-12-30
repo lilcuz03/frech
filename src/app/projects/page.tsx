@@ -1,4 +1,6 @@
 import PageHero from "@/components/sections/Page-hero";
+import QuoteBanner from "@/components/sections/home/QuoteBanner";
+import ProjectsGallery from "@/components/sections/projects/ProjectsGallery";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -11,10 +13,14 @@ export const metadata = createMetadata({
 
 export default function ProjectsPage() {
   return (
-    <PageHero
-      title="Our recent"
-      accent="projects."
-      lead="Photos of finished jobs across Durban and KwaZulu-Natal are coming soon."
-    />
+    <>
+      <PageHero
+        title="Work we're"
+        accent="proud of."
+        lead="Recent building, renovation and roofing jobs across Durban and KwaZulu-Natal."
+      />
+      <ProjectsGallery />
+      <QuoteBanner />
+    </>
   );
 }

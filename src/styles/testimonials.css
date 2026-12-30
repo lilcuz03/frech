@@ -1,0 +1,118 @@
+/* TESTIMONIALS PAGE (src/styles/testimonials.css, imported by sections/testimonials/TestimonialsWall.tsx) */
+
+@keyframes tw-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+@keyframes tw-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@layer components {
+  .tw {
+    background: #fff;
+    color: var(--color-navy-900);
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+
+  /* Empty state */
+  .tw-empty {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    max-width: 40rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .tw-empty-mark { color: var(--color-gold-500); animation: tw-float 5s ease-in-out infinite; }
+  .tw-empty-stars { display: flex; gap: 0.5rem; color: var(--color-gold-500); }
+  .tw-empty-stars svg {
+    fill: currentColor;
+    animation: tw-twinkle 2.4s ease-in-out infinite;
+  }
+  .tw-empty h2 {
+    color: var(--color-navy-900);
+    font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+  .tw-empty p { font-size: 1.125rem; line-height: 1.7; color: color-mix(in srgb, var(--color-navy-900) 75%, transparent); }
+
+  .tw-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; }
+  .tw-button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding-inline: 1.75rem;
+    font-weight: 600;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .tw-solid { background: var(--color-gold-500); color: var(--color-navy-950); }
+  .tw-solid:hover { background: var(--color-navy-900); color: #fff; }
+  .tw-line { border: 1px solid color-mix(in srgb, var(--color-navy-900) 25%, transparent); }
+  .tw-line:hover { border-color: var(--color-gold-500); color: var(--color-gold-700); }
+
+  /* Featured review */
+  .tw-featured {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+  .tw-mark { color: var(--color-gold-500); }
+  .tw-featured blockquote {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .tw-stars { display: flex; gap: 0.2rem; }
+  .tw-stars span { display: inline-flex; }
+  .tw-stars svg { color: color-mix(in srgb, var(--color-navy-900) 22%, transparent); }
+  .tw-stars svg[data-on="true"] { color: var(--color-gold-500); fill: currentColor; }
+
+  .tw figure footer { display: grid; gap: 0.15rem; }
+  .tw figure footer strong { font-size: 1.0625rem; }
+  .tw figure footer span { font-size: 0.875rem; color: color-mix(in srgb, var(--color-navy-900) 60%, transparent); }
+
+  /* Other reviews */
+  .tw-grid { display: grid; gap: 1.25rem; margin-top: clamp(3rem, 6vw, 5rem); }
+  .tw-card {
+    display: grid;
+    height: 100%;
+    align-content: space-between;
+    gap: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-navy-900) 12%, transparent);
+    border-radius: 24px;
+    padding: 1.75rem;
+    transition: transform 0.4s var(--ease-out-expo), border-color 0.3s, box-shadow 0.3s;
+  }
+  .tw-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-gold-500);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .tw-card blockquote { line-height: 1.65; }
+
+  .tw-more { margin-top: 3rem; text-align: center; font-weight: 600; }
+  .tw-more a { border-bottom: 2px solid var(--color-gold-500); }
+
+  @media (min-width: 768px) {
+    .tw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .tw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tw-empty-mark,
+    .tw-empty-stars svg { animation: none; }
+  }
+}

@@ -1,4 +1,6 @@
 import PageHero from "@/components/sections/Page-hero";
+import QuoteBanner from "@/components/sections/home/QuoteBanner";
+import TestimonialsWall from "@/components/sections/testimonials/TestimonialsWall";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -11,10 +13,14 @@ export const metadata = createMetadata({
 
 export default function TestimonialsPage() {
   return (
-    <PageHero
-      title="What our"
-      accent="clients say."
-      lead="Reviews from our clients will appear here."
-    />
+    <>
+      <PageHero
+        title="What our"
+        accent="clients say."
+        lead="Honest words from the homeowners and businesses we've built for."
+      />
+      <TestimonialsWall />
+      <QuoteBanner />
+    </>
   );
 }
