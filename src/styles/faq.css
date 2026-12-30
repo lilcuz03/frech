@@ -1,0 +1,63 @@
+/* FAQ PAGE: the open question floods navy */
+
+@layer components {
+  .faq { background: #fff; color: var(--color-navy-900); padding-block: clamp(4rem, 9vw, 7rem); }
+  .faq-list { max-width: 60rem; margin-inline: auto; border-top: 1px solid var(--color-steel-200); }
+
+  .faq-item { position: relative; isolation: isolate; border-bottom: 1px solid var(--color-steel-200); }
+  .faq-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 20px;
+    background: var(--gradient-premium-dark);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.7s var(--ease-out-expo);
+  }
+  .faq-item[data-open="true"]::before { clip-path: inset(0); }
+
+  .faq-item button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem);
+    font-size: clamp(1.25rem, 2vw + 0.6rem, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.4s, padding 0.5s var(--ease-out-expo);
+  }
+  .faq-item[data-open="false"] button:hover { padding-left: clamp(1.75rem, 4vw, 3.5rem); }
+  .faq-item[data-open="true"] button { color: #fff; }
+
+  .faq-icon { flex: none; color: var(--color-gold-500); transition: transform 0.6s var(--ease-out-expo); }
+  .faq-item[data-open="true"] .faq-icon { transform: rotate(135deg); }
+
+  /* 0fr to 1fr animates the height without measuring it */
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.6s var(--ease-out-expo), visibility 0.6s;
+  }
+  .faq-answer > div { overflow: hidden; }
+  .faq-item[data-open="true"] .faq-answer { grid-template-rows: 1fr; visibility: visible; }
+  .faq-answer p {
+    max-width: 38rem;
+    padding: 0 clamp(1rem, 3vw, 2.5rem) 2rem;
+    color: rgb(255 255 255 / 0.85);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .faq-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 3rem; font-size: 1.125rem; }
+  .faq-more a { display: inline-flex; align-items: center; gap: 0.25rem; border-bottom: 2px solid var(--color-gold-500); font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item::before, .faq-item button, .faq-icon, .faq-answer { transition: none; }
+  }
+}
