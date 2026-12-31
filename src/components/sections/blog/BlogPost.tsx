@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Lightbulb } from "lucide-react";
@@ -144,6 +145,25 @@ export default function BlogPost({
       </header>
 
       <div className="bp">
+        <motion.div
+          key={post.slug}
+          className="header-shell bp-cover"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.2, ease: EASE }}
+        >
+          <Image
+            src={`/images/blog/${post.slug}.jpg`}
+            alt=""
+            width={1600}
+            height={1000}
+            sizes="(min-width: 1024px) 80vw, 100vw"
+            preload
+            onError={(e) =>
+              (e.currentTarget.parentElement!.style.display = "none")
+            }
+          />
+        </motion.div>
         <div className="header-shell bp-layout">
           {headings.length > 1 && (
             <aside

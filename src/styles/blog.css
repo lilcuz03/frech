@@ -299,3 +299,15 @@
     .bp-toc { position: sticky; top: calc(var(--header-height) + 2rem); }
   }
 }
+@layer components {
+  /* Article cover, same file as the card on the blog list */
+  .bp-cover { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+  .bp-cover img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 70svh;
+    border-radius: 24px;
+    object-fit: cover;
+  }
+}
