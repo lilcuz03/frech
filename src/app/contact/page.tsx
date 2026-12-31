@@ -16,6 +16,8 @@ const numbers = [
 
 export const metadata = createMetadata({
   title: "Get a free quote",
+  description:
+    "Request a free building or renovation quote from TtFRECH in Durban and KwaZulu-Natal. Send the form, call or WhatsApp us.",
   path: "/contact",
 });
 

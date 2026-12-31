@@ -1,6 +1,7 @@
 import AboutContent from "@/components/sections/about/AboutContent";
 import PageHero from "@/components/sections/Page-hero";
 import QuoteBanner from "@/components/sections/home/QuoteBanner";
+import { JsonLd, breadcrumbs } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
 import AboutCredentials from "@/components/sections/about/AboutCredentials";
 export const metadata = createMetadata({
@@ -13,6 +14,7 @@ export const metadata = createMetadata({
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs("About", "/about")} />
       <PageHero
         title="The people behind"
         accent="the build."

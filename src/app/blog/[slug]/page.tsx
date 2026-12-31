@@ -1,3 +1,4 @@
+import { published } from "@/lib/publish";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -8,7 +9,7 @@ import { getPost, posts } from "@/data/posts";
 import { SITE_URL, createMetadata } from "@/lib/seo";
 
 // Remove (set to false) once the articles are checked and ready for Google
-const NO_INDEX = true;
+const NO_INDEX = !published.blog;
 
 type Props = { params: Promise<{ slug: string }> };
 

@@ -70,6 +70,9 @@ export default function Hero() {
           id="hero-title"
           className="hero-title"
         >
+          <span className="hero-kicker">
+            Construction &amp; renovations in Durban
+          </span>{" "}
           <span className="hero-line">
             <span>Built properly,</span>
           </span>{" "}

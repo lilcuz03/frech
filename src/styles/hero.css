@@ -238,4 +238,13 @@
   }
 }
 
-/* Second
+/* Small line above the headline. It is part of the h1 for search engines. */
+.hero-kicker {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--color-gold-400);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}

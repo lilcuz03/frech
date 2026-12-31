@@ -1,6 +1,7 @@
 import PageHero from "@/components/sections/Page-hero";
 import QuoteBanner from "@/components/sections/home/QuoteBanner";
 import BlogIndex from "@/components/sections/blog/BlogIndex";
+import { published } from "@/lib/publish";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -8,7 +9,7 @@ export const metadata = createMetadata({
   description:
     "Advice on building, renovating and maintaining your property in Durban and KwaZulu-Natal.",
   path: "/blog",
-  noIndex: true,
+  noIndex: !published.blog,
 });
 
 export default function BlogPage() {

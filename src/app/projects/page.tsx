@@ -1,6 +1,7 @@
 import PageHero from "@/components/sections/Page-hero";
 import QuoteBanner from "@/components/sections/home/QuoteBanner";
 import ProjectsGallery from "@/components/sections/projects/ProjectsGallery";
+import { published } from "@/lib/publish";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -8,7 +9,7 @@ export const metadata = createMetadata({
   description:
     "Recent building, renovation and roofing projects in Durban and KwaZulu-Natal.",
   path: "/projects",
-  noIndex: true,
+  noIndex: !published.projects,
 });
 
 export default function ProjectsPage() {
