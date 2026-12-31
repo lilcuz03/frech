@@ -32,6 +32,7 @@ export default function FaqPage() {
         title="Frequently asked"
         accent="questions."
         lead="Answers about quotes and how we work."
+        image="/images/hero/faq.jpg"
       />
       <FaqList />
     </>

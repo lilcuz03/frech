@@ -19,6 +19,7 @@ export default function ProjectsPage() {
         title="Work we're"
         accent="proud of."
         lead="Recent building, renovation and roofing jobs across Durban and KwaZulu-Natal."
+        image="/images/hero/projects.jpg"
       />
       <ProjectsGallery />
       <QuoteBanner />

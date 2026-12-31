@@ -25,7 +25,7 @@ export default function ContactPage() {
   return (
     <section className="contact">
       <Image
-        src="/images/hero/hero.jpg"
+        src="/images/hero/contact.jpg"
         alt=""
         fill
         preload

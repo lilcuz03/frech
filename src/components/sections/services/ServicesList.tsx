@@ -107,6 +107,7 @@ export default function ServicesList() {
         title="Building and renovation"
         accent="services in Durban."
         lead="From a new home to a leaking roof, one team across KwaZulu-Natal."
+        image="/images/hero/services.jpg"
       >
         <nav
           className="sp-jump"

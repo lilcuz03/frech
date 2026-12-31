@@ -19,6 +19,7 @@ export default function AboutPage() {
         title="The people behind"
         accent="the build."
         lead="Durban builders for homes and commercial properties across KwaZulu-Natal."
+        image="/images/hero/about.jpg"
       />
       <AboutCredentials />
       <AboutContent />

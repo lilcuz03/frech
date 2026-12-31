@@ -19,6 +19,7 @@ export default function BlogPage() {
         title="Building"
         accent="advice."
         lead="Tips on building, renovating and maintaining your property in Durban."
+        image="/images/hero/blog.jpg"
       />
       <BlogIndex />
       <QuoteBanner />

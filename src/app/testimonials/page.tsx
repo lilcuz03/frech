@@ -19,6 +19,7 @@ export default function TestimonialsPage() {
         title="What our"
         accent="clients say."
         lead="Honest words from the homeowners and businesses we've built for."
+        image="/images/hero/reviews.jpg"
       />
       <TestimonialsWall />
       <QuoteBanner />
