@@ -32,6 +32,7 @@ const team = [
   },
   {
     id: "tinotenda",
+    hidden: true,
     initials: "T",
     name: "Tinotenda",
     role: "Engineering",
@@ -39,12 +40,16 @@ const team = [
   },
   {
     id: "zorodzai",
+    hidden: true,
     initials: "Z",
     name: "Zorodzai",
     role: "Client Relations",
     text: "Your contact from the first quote to the final walk-through.",
   },
 ];
+
+// Set "hidden: true" on a person above to hide their card
+const visibleTeam = team.filter((person) => !("hidden" in person));
 
 const values = [
   {
@@ -165,8 +170,8 @@ export default function AboutContent() {
             The people <em>behind the work.</em>
           </motion.h2>
 
-          <ul className="about-people">
-            {team.map((person, i) => (
+          <ul className="about-people lg:max-w-3xl lg:grid-cols-2!">
+            {visibleTeam.map((person, i) => (
               <motion.li
                 key={person.id}
                 {...reveal(i)}

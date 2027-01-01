@@ -40,6 +40,7 @@ export default function Projects() {
   const [active, setActive] = useState(projects[0]);
   const [position, setPosition] = useState(50);
   const ref = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduceMotion = useReducedMotion();
   const intro = useRef<ReturnType<typeof animate>>(null);
@@ -54,6 +55,18 @@ export default function Projects() {
     });
     return () => intro.current?.stop();
   }, [inView, reduceMotion, active]);
+
+  // Slides the chosen tab to the middle of the row (only scrolls the row,
+  // never the page)
+  useEffect(() => {
+    const box = tabsRef.current;
+    const tab = box?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!box || !tab) return;
+    box.scrollTo({
+      left: tab.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [active, reduceMotion]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -71,6 +84,7 @@ export default function Projects() {
             </h2>
 
             <div
+              ref={tabsRef}
               className="projects-tabs"
               role="group"
               aria-label="Projects"

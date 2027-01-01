@@ -8,13 +8,14 @@
     padding-block: clamp(4.5rem, 10vw, 8rem);
   }
 
+  /* Heading on top, tabs underneath. Centred on phones, left from tablet up. */
   .projects-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
     gap: 1.5rem;
     margin-bottom: 2.5rem;
+    text-align: center;
   }
   .projects-title {
     color: var(--color-navy-900);
@@ -28,23 +29,32 @@
     display: block;
     width: 4rem;
     height: 3px;
-    margin-top: 1.25rem;
+    margin: 1.25rem auto 0;
     border-radius: 2px;
     background: var(--color-gold-500);
   }
 
-  /* Tab switcher: the active tab is a gold pill */
+  /* Tab switcher: one row that scrolls sideways when it doesn't fit.
+     The active tab is a gold pill. */
   .projects-tabs {
+    position: relative; /* so the tab positions can be measured */
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 0.25rem;
+    max-width: 100%;
+    overflow-x: auto;
     border-radius: 999px;
     background: var(--color-steel-100);
     padding: 0.35rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
   }
+  .projects-tabs::-webkit-scrollbar { display: none; }
   .projects-tab {
     position: relative;
+    flex: none;
     min-height: 2.75rem;
+    white-space: nowrap;
     border-radius: 999px;
     padding-inline: 1.25rem;
     font-weight: 600;
@@ -58,6 +68,18 @@
     inset: 0;
     border-radius: 999px;
     background: var(--color-gold-500);
+  }
+
+  /* Soft fade at both ends tells people there is more to scroll to */
+  @media (max-width: 1023px) {
+    .projects-tabs {
+      mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 2rem), transparent);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .projects-head { align-items: flex-start; text-align: left; }
+    .projects-title::after { margin-inline: 0; }
   }
 
   .compare {
@@ -151,6 +173,11 @@
     margin-top: 1.5rem;
     font-size: 1.125rem;
     font-weight: 600;
+  }
+  /* Phones: stack the caption and the button, both centred */
+  @media (max-width: 639px) {
+    .projects-foot { flex-direction: column; text-align: center; }
+    .projects-button { width: 100%; justify-content: center; }
   }
   .projects-button {
     display: inline-flex;

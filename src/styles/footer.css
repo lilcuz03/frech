@@ -88,11 +88,12 @@
     }
   }
 
-  .footer-brand {
-    color: #fff;
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
+  /* White logo (Footer.tsx), with a short gold rule underneath */
+  .footer-brand { display: block; }
+  .footer-brand img {
+    display: block;
+    width: clamp(11rem, 48vw, 15rem);
+    height: auto;
   }
   .footer-brand::after {
     content: "";
@@ -260,16 +261,25 @@
     overflow: hidden;
     padding-bottom: 0.1em;
   }
-  /* Gold outline letters that fill with gold on hover */
+  /* Letters in a gold gradient that fades out towards the bottom */
   .footer-wordmark-char {
     display: inline-block;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-gold-500) 62%, transparent),
+      color-mix(in srgb, var(--color-gold-500) 6%, transparent) 90%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     color: transparent;
-    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-gold-400) 45%, transparent);
-    transition: color 0.5s, -webkit-text-stroke-color 0.5s;
   }
   .footer-wordmark-char:hover {
-    color: color-mix(in srgb, var(--color-gold-500) 80%, transparent);
-    -webkit-text-stroke-color: var(--color-gold-400);
+    background-image: linear-gradient(
+      180deg,
+      var(--color-gold-300),
+      color-mix(in srgb, var(--color-gold-500) 40%, transparent) 90%
+    );
   }
 
   /* ---------------- Bottom bar ---------------- */
@@ -300,5 +310,30 @@
   .footer-tag:hover {
     border-color: var(--color-gold-400);
     color: var(--color-gold-300);
+  }
+
+  /* ---------------- Phones and tablets: everything centred ----------------
+     Desktop (1024px and up) keeps the left-aligned layout above. */
+  @media (max-width: 1023px) {
+    .footer-main { text-align: center; }
+    .footer-brand::after { margin-inline: auto; }
+    .footer-brand img { margin-inline: auto; }
+    .footer-about { margin-inline: auto; }
+    .footer-contact { justify-items: center; }
+    .footer-call { justify-content: center; }
+
+    /* Dropdown titles sit in the middle with the arrow right beside them */
+    .footer-acc-trigger {
+      justify-content: center;
+      gap: 0.6rem;
+      text-align: center;
+    }
+    .footer-list { justify-items: center; }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+    }
   }
 }

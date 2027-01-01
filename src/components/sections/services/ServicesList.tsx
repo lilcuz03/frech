@@ -109,22 +109,30 @@ export default function ServicesList() {
         lead="From a new home to a leaking roof, one team across KwaZulu-Natal."
         image="/images/hero/services.jpg"
       >
-        <nav
-          className="sp-jump"
-          aria-label="Jump to a service"
-        >
-          {services.map((service, i) => (
-            <motion.a
-              key={service.id}
-              href={`#${service.id}`}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9 + i * 0.07, ease: EASE }}
-            >
-              {service.title}
-            </motion.a>
-          ))}
-        </nav>
+        <div className="sp-jump-wrap">
+          <p
+            id="jump-label"
+            className="sp-jump-label"
+          >
+            Jump to
+          </p>
+          <nav
+            className="sp-jump"
+            aria-labelledby="jump-label"
+          >
+            {services.map((service, i) => (
+              <motion.a
+                key={service.id}
+                href={`#${service.id}`}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.9 + i * 0.07, ease: EASE }}
+              >
+                {service.title}
+              </motion.a>
+            ))}
+          </nav>
+        </div>
       </PageHero>
 
       <ServiceBento details={details} />

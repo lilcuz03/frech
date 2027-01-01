@@ -15,15 +15,22 @@
     padding-block: clamp(3rem, 7vw, 5.5rem) clamp(4.5rem, 9vw, 7rem);
   }
 
-  /* Filter row */
+  /* Filter row.
+     Phones: centred, and it scrolls sideways if there are more categories
+     than fit. From tablet up it is left-aligned with a full-width line. */
   .bl-tabs {
+    position: relative; /* so each category's position can be measured */
     display: flex;
     gap: 0.25rem 1.75rem;
+    width: fit-content;
     max-width: 100%;
+    margin: 0 auto clamp(2rem, 5vw, 3.5rem);
     overflow-x: auto;
+    padding-inline: 1rem;
+    /* The grey line under the row; the gold underline sits on top of it */
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-navy-900) 12%, transparent);
     scrollbar-width: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-navy-900) 12%, transparent);
-    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    overscroll-behavior-x: contain;
   }
   .bl-tabs::-webkit-scrollbar { display: none; }
   .bl-tabs button {
@@ -38,12 +45,28 @@
   }
   .bl-tabs button:hover,
   .bl-tabs button[aria-pressed="true"] { color: var(--color-navy-900); }
+  /* Sits on the bottom edge. The scroll area would clip anything lower. */
   .bl-underline {
     position: absolute;
-    inset: auto 0 -1px;
+    inset: auto 0 0;
     height: 3px;
     border-radius: 2px;
     background: var(--color-gold-500);
+  }
+
+  /* Soft fade at both ends tells people there is more to scroll to */
+  @media (max-width: 639px) {
+    .bl-tabs {
+      mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .bl-tabs {
+      width: 100%;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
   }
 
   /* Cover: dark grid with a self-drawing sketch, replaced by a photo when present */

@@ -2,9 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useReducedMotion,
+} from "motion/react";
 
 import { projectTabs, projects, type Project } from "@/data/projects";
 import "@/styles/projects-page.css";
@@ -164,9 +169,23 @@ function Card({ project, index }: { project: Project; index: number }) {
 
 export default function ProjectsGallery() {
   const [tab, setTab] = useState("All");
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
   const visible = projects
     .map((project, index) => ({ project, index }))
     .filter(({ project }) => tab === "All" || project.tab === tab);
+
+  // Slides the chosen filter to the middle of the row (only scrolls the row,
+  // never the page)
+  useEffect(() => {
+    const box = tabsRef.current;
+    const chip = box?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!box || !chip) return;
+    box.scrollTo({
+      left: chip.offsetLeft - (box.clientWidth - chip.offsetWidth) / 2,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [tab, reduceMotion]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -177,6 +196,7 @@ export default function ProjectsGallery() {
         <div className="header-shell">
           <div className="pg-bar">
             <div
+              ref={tabsRef}
               className="pg-tabs"
               role="group"
               aria-label="Filter projects"

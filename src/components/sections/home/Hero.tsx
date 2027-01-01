@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowUpRight,
   BrickWall,
   Building2,
   Construction,
@@ -9,6 +10,7 @@ import {
   Hammer,
   House,
   Layers,
+  MessageCircle,
   PaintRoller,
   Ruler,
   Trees,
@@ -22,7 +24,7 @@ import "@/styles/hero.css";
 /* Hero photo, served from public/images/hero/hero.jpg */
 const HERO_IMAGE: string | null = "/images/hero/hero.jpg";
 
-const WHATSAPP_URL = `https://wa.me/27736101014?text=${encodeURIComponent(
+const WHATSAPP_URL = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
   "Hi TtFRECH, I'd like a quote please.",
 )}`;
 
@@ -91,7 +93,11 @@ export default function Hero() {
             href="/contact"
             className="hero-button hero-button-solid"
           >
-            Get a free quote
+            Get a quote
+            <ArrowUpRight
+              size={18}
+              aria-hidden
+            />
           </Link>
           <a
             href={WHATSAPP_URL}
@@ -99,6 +105,10 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="hero-button hero-button-line"
           >
+            <MessageCircle
+              size={18}
+              aria-hidden
+            />
             WhatsApp us
           </a>
         </div>

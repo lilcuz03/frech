@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 
+import { siteConfig } from "@/config/site";
 import "@/styles/page-hero.css";
 
 type Props = {
@@ -14,7 +15,7 @@ type Props = {
   children?: React.ReactNode;
 };
 
-const WHATSAPP_URL = `https://wa.me/27813532248?text=${encodeURIComponent(
+const WHATSAPP_URL = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
   "Hi TtFRECH, I'd like a quote please.",
 )}`;
 
@@ -56,7 +57,7 @@ export default function PageHero({
             href="/contact"
             className="ph-button ph-solid"
           >
-            Get a free quote
+            Get a quote
             <ArrowUpRight
               size={18}
               aria-hidden
@@ -68,6 +69,10 @@ export default function PageHero({
             rel="noopener noreferrer"
             className="ph-button ph-outline"
           >
+            <MessageCircle
+              size={18}
+              aria-hidden
+            />
             WhatsApp us
           </a>
         </div>

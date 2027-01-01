@@ -2,9 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useReducedMotion,
+} from "motion/react";
 
 import { postCategories, posts, readingTime, type Post } from "@/data/posts";
 import "@/styles/blog.css";
@@ -87,10 +92,24 @@ function Meta({ post }: { post: Post }) {
 
 export default function BlogIndex() {
   const [category, setCategory] = useState("All");
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
   const shown = posts
     .filter((p) => category === "All" || p.category === category)
     .sort((a, b) => b.date.localeCompare(a.date));
   const [featured, ...rest] = shown;
+
+  // Slides the chosen category to the middle of the row (only scrolls the
+  // row, never the page)
+  useEffect(() => {
+    const box = tabsRef.current;
+    const chip = box?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!box || !chip) return;
+    box.scrollTo({
+      left: chip.offsetLeft - (box.clientWidth - chip.offsetWidth) / 2,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [category, reduceMotion]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -100,6 +119,7 @@ export default function BlogIndex() {
       >
         <div className="header-shell">
           <div
+            ref={tabsRef}
             className="bl-tabs"
             role="group"
             aria-label="Filter articles"

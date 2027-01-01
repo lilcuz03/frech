@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -76,10 +77,18 @@ export default async function Footer() {
       <div className="header-shell footer-inner">
         <div className="footer-main">
           <div>
-            <p className="footer-brand">{siteConfig.shortName}</p>
+            {/* White logo with the tagline: public/images/logo-full-white.png */}
+            <p className="footer-brand">
+              <Image
+                src="/images/logo-full-white.png"
+                alt={siteConfig.name}
+                width={1996}
+                height={847}
+              />
+            </p>
             <p className="footer-about">
-              {siteConfig.descriptor}. Serving {areas.join(", ")} and
-              surrounding areas across KwaZulu-Natal.
+              Serving {areas.join(", ")} and surrounding areas across
+              KwaZulu-Natal.
             </p>
 
             <address className="footer-contact">

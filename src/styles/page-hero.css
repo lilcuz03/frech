@@ -120,6 +120,18 @@
 
   .ph a:focus-visible { outline-color: var(--color-gold-300); }
 
+    /* Phones and small tablets: centre the whole block.
+     Under 640px the buttons stack, full width and equal size. */
+  @media (max-width: 767px) {
+    .ph-content { text-align: center; }
+    .ph-lead { margin-inline: auto; }
+    .ph-actions { justify-content: center; }
+  }
+  @media (max-width: 639px) {
+    .ph-actions { flex-direction: column; }
+    .ph-button { width: 100%; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ph *, .ph-image { animation: none !important; }
   }

@@ -9,9 +9,9 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 
 import { navLinks, siteConfig } from "@/config/site";
 
-/* When you have the logo: save it as public/images/logo.png (transparent
-   background) and change null to "/images/logo.png". */
-const LOGO: string | null = null;
+/* Header logo: roof and wordmark only (no tagline), transparent PNG.
+   File: public/images/logo.png. Set to null to show the text fallback. */
+const LOGO: string | null = "/images/logo.png";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -80,8 +80,8 @@ export default function Header() {
               <Image
                 src={LOGO}
                 alt=""
-                width={180}
-                height={64}
+                width={1980}
+                height={674}
                 loading="eager"
                 className="brand-logo"
               />
@@ -131,7 +131,7 @@ export default function Header() {
               href="/contact"
               className="header-cta"
             >
-              Get a free quote
+              Get a quote
               <ArrowUpRight
                 size={16}
                 aria-hidden
@@ -194,7 +194,7 @@ export default function Header() {
                 className="mobile-cta"
                 onClick={() => setOpenPath(null)}
               >
-                Get a free quote
+                Get a quote
               </Link>
               <a href={siteConfig.phone.href}>{siteConfig.phone.display}</a>
               <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>

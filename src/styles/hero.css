@@ -119,6 +119,7 @@
     min-height: 3.25rem;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
     border: 1px solid transparent;
     border-radius: 999px;
     padding-inline: 1.75rem;
@@ -223,7 +224,15 @@
     .hero-content { padding-top: calc(var(--header-height) + 2rem); }
   }
 
+  /* Phones and small tablets: centre the block.
+     Under 640px the buttons stack, full width and equal size. */
+  @media (max-width: 767px) {
+    .hero-content { align-items: center; text-align: center; }
+    .hero-lead { margin-inline: auto; }
+    .hero-actions { justify-content: center; }
+  }
   @media (max-width: 639px) {
+    .hero-actions { width: 100%; flex-direction: column; }
     .hero-button { width: 100%; }
   }
 

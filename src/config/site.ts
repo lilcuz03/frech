@@ -6,6 +6,7 @@ export const siteConfig = {
   url: "https://www.ttfrech.co.za",
   email: "contact@ttfrech.co.za",
   phone: { display: "073 610 1014", href: "tel:+27736101014" },
+  whatsapp: "27736101014",
   location: "Durban, KwaZulu-Natal",
 } as const;
 

@@ -25,7 +25,7 @@ html.menu-open { overflow: hidden; }
     justify-content: space-between;
     gap: 1rem;
     border-radius: 999px;
-    padding-inline: 1.25rem 0.5rem;
+    padding-inline: 1.5rem 0.5rem;
     color: #fff;
     transition: background-color 0.35s, color 0.35s, box-shadow 0.35s;
   }
@@ -54,9 +54,10 @@ html.menu-open { overflow: hidden; }
   }
   .brand-logo {
     width: auto;
-    height: 2.75rem;
+    height: 2.5rem;
     /* White version over the hero */
     filter: brightness(0) invert(1);
+    transition: filter 0.35s;
   }
   .header[data-solid="true"] .brand-logo { filter: none; }
 
