@@ -187,3 +187,19 @@ body:has(.vc) :is(.header, footer) { display: none; }
   .vc::before,
   .vc-scene path { animation: none !important; }
 }
+@layer components {
+  .vc-logo { width: 100%; max-width: 16rem; height: auto; margin: 0 auto 0.75rem; }
+  .vc-review {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+    border: 1px solid var(--color-gold-400);
+    border-radius: 999px;
+    color: var(--color-gold-400);
+    font-weight: 700;
+  }
+  .vc-review:hover { background: var(--color-gold-500); color: #020a1c; }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -10,6 +11,7 @@ import {
   MessageCircle,
   Phone,
   Share2,
+  Star,
 } from "lucide-react";
 import { MotionConfig, motion, type Variants } from "motion/react";
 
@@ -67,6 +69,8 @@ const scenes = {
     "M30 390 V300 H150 V390 M30 345 H150 M90 300 V390",
   ],
 };
+
+const REVIEW_URL = "https://g.page/r/CeJGgRn6RYQoEAI/review";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const group: Variants = {
@@ -127,26 +131,16 @@ export default function ContactCard() {
             initial="hidden"
             animate="show"
           >
-            <svg
-              className="vc-roof"
-              viewBox="0 0 120 60"
-              aria-hidden
-            >
-              <motion.path
-                d="M6 54 L60 10 L114 54 M31 34 V14 H44 V23"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 1.6, delay: 0.3 }}
+            <motion.h1 variants={rise}>
+              <Image
+                src="/images/logo-full-white.png"
+                alt={siteConfig.name}
+                width={800}
+                height={328}
+                className="vc-logo"
+                preload
               />
-            </svg>
-
-            <motion.h1 variants={rise}>{siteConfig.shortName}</motion.h1>
-            <motion.p
-              className="vc-role"
-              variants={rise}
-            >
-              {siteConfig.descriptor}
-            </motion.p>
+            </motion.h1>
             <motion.p
               className="vc-place"
               variants={rise}
@@ -227,6 +221,20 @@ export default function ContactCard() {
                 />
               </Link>
             </motion.div>
+
+            <motion.a
+              href={REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="vc-review"
+              variants={rise}
+            >
+              <Star
+                size={18}
+                aria-hidden
+              />
+              Review us on Google
+            </motion.a>
 
             {socials.some((social) => social.href) && (
               <motion.ul
