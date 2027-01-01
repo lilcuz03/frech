@@ -12,6 +12,15 @@ export const SITE_TITLE = `${siteConfig.name} | Durban Construction Company`;
 export const SITE_DESCRIPTION =
   "Durban builders for homes and commercial properties across KwaZulu-Natal. Residential builds, renovations, roofing, waterproofing and landscaping. Free quotes.";
 
+/* Set on every page: a page's own openGraph object would otherwise drop the
+   share image. */
+const SHARE_IMAGE = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 630,
+  alt: `${siteConfig.name}, builders in Durban`,
+};
+
 type PageSeo = {
   /** Page title WITHOUT the brand. Omit on the homepage to use the full default title. */
   title?: string;
@@ -47,11 +56,13 @@ export function createMetadata({
       url: path,
       title: ogTitle,
       description,
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
       description,
+      images: [SHARE_IMAGE],
     },
     ...(noIndex ? { robots: { index: false, follow: false } } : {}),
   };
